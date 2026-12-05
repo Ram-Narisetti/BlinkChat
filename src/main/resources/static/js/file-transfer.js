@@ -42,7 +42,7 @@ class BlinkFileTransfer {
       ['dragenter', 'dragover'].forEach(name => {
         this.messagesContainer.addEventListener(name, (e) => {
           e.preventDefault();
-          this.messagesContainer.style.background = '#111114';
+          this.messagesContainer.style.background = '#e6f7f3';
         });
       });
 

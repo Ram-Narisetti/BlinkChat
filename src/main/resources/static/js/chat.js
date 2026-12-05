@@ -81,9 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1-Click Copy Room Code in Menu
   btnHeaderCopyCode?.addEventListener('click', () => {
     navigator.clipboard.writeText(roomCode).then(() => {
-      btnHeaderCopyCode.innerHTML = '<i class="bi bi-check-lg text-light"></i> <span>Copied!</span>';
+      btnHeaderCopyCode.innerHTML = '<i class="bi bi-check-lg hero-accent"></i> <span>Copied!</span>';
       setTimeout(() => {
-        btnHeaderCopyCode.innerHTML = '<i class="bi bi-clipboard text-light"></i> <span>Copy Room Code</span>';
+        btnHeaderCopyCode.innerHTML = '<i class="bi bi-clipboard hero-accent"></i> <span>Copy Room Code</span>';
       }, 1800);
     });
   });
