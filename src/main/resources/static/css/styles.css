@@ -1,29 +1,37 @@
-/* BlinkChat - Luxury Monochrome Black & White Stylesheet */
+/* BlinkChat - Deep Navy (#10263f) & Mint Teal (#0aad8a) Brand Stylesheet */
 :root {
-  --bg-black: #000000;
-  --bg-surface: #0e0e10;
-  --bg-card: #141416;
-  --bg-card-hover: #1c1c1f;
-  --bg-input: #17171a;
-  --border-subtle: #242428;
-  --border-focus: #ffffff;
-  
-  --text-white: #ffffff;
-  --text-primary: #f2f2f7;
-  --text-secondary: #8e8e93;
-  --text-muted: #636366;
-  
-  /* WhatsApp-style B&W message bubbles */
-  --bubble-received-bg: #1c1c1e;
-  --bubble-received-text: #f5f5f7;
-  --bubble-received-time: #8e8e93;
-  --bubble-received-border: #2c2c2e;
+  --brand-navy: #10263f;
+  --brand-navy-dark: #0b1c2f;
+  --brand-navy-light: #1a385b;
+  --brand-teal: #0aad8a;
+  --brand-teal-hover: #089375;
+  --brand-teal-soft: #e6f7f3;
+  --brand-teal-border: #b7ebdf;
 
-  --bubble-sent-bg: #ffffff;
-  --bubble-sent-text: #000000;
-  --bubble-sent-time: #555555;
-  --bubble-sent-checks: #000000;
-  --bubble-sent-border: #e5e5ea;
+  --bg-page: #f4f8fa;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9fcfd;
+  --bg-input: #f0f6f8;
+  --border-subtle: #dce6ec;
+  --border-focus: #0aad8a;
+
+  --text-white: #ffffff;
+  --text-primary: #10263f;
+  --text-secondary: #4a607a;
+  --text-muted: #6e8299;
+
+  /* Message bubbles matching BlinkChat Navy & Mint Teal palette */
+  --bubble-received-bg: #ffffff;
+  --bubble-received-text: #10263f;
+  --bubble-received-time: #6e8299;
+  --bubble-received-border: #dce6ec;
+
+  --bubble-sent-bg: #10263f;
+  --bubble-sent-text: #ffffff;
+  --bubble-sent-time: #b8c9dc;
+  --bubble-sent-checks: #2ee5bc;
+  --bubble-sent-border: #0b1c2f;
 
   --danger-color: #ef4444;
   --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -35,7 +43,10 @@
 
 body {
   font-family: var(--font-family);
-  background-color: var(--bg-black);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(10, 173, 138, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(16, 38, 63, 0.06), transparent 40%);
   color: var(--text-primary);
   min-height: 100vh;
   margin: 0;
@@ -43,85 +54,163 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Glass & Solid Monochrome Cards */
+/* Override Bootstrap muted/secondary colors to harmonize with Navy palette */
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* Brand Navbar & Footer */
+.brand-navbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 12px rgba(16, 38, 63, 0.04);
+}
+
+.brand-logo-nav {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.brand-logo-hero {
+  height: 108px;
+  width: auto;
+  display: inline-block;
+  filter: drop-shadow(0 6px 18px rgba(16, 38, 63, 0.08));
+}
+
+.brand-logo-modal {
+  height: 76px;
+  width: auto;
+  display: inline-block;
+}
+
+.brand-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.hero-headline {
+  color: var(--brand-navy);
+}
+
+.hero-accent {
+  color: var(--brand-teal);
+}
+
+/* Brand Cards */
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 10px 30px rgba(16, 38, 63, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-card:hover {
-  border-color: #38383e;
+  border-color: var(--brand-teal);
+  box-shadow: 0 14px 36px rgba(10, 173, 138, 0.12);
+}
+
+.card-icon-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: var(--brand-teal-soft);
+  border: 1px solid var(--brand-teal-border);
+  color: var(--brand-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.card-icon-circle.navy {
+  background: #edf2f7;
+  border-color: #cfdbe6;
+  color: var(--brand-navy);
+}
+
+.privacy-notice-card {
+  border-style: dashed !important;
+  border-color: var(--brand-teal-border) !important;
+  background: #f9fdfc;
 }
 
 /* Typography & Titles */
 .brand-title {
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: #ffffff;
+  color: var(--brand-navy);
 }
 
 .tagline {
   color: var(--text-secondary);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 400;
 }
 
-/* 6-Digit Code Display (Monochrome) */
+/* 6-Digit Code Display */
 .code-display {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 2.8rem;
   font-weight: 800;
   letter-spacing: 0.35em;
-  color: #ffffff;
-  background: #09090b;
+  color: var(--brand-navy);
+  background: var(--brand-teal-soft);
   padding: 14px 28px;
   border-radius: 14px;
-  border: 1px solid #3f3f46;
+  border: 1.5px solid var(--brand-teal-border);
   display: inline-block;
   user-select: all;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 16px rgba(10, 173, 138, 0.12);
 }
 
-/* Monochrome Buttons */
+/* Brand Buttons */
+.btn-brand,
 .btn-white {
-  background: #ffffff;
-  color: #000000;
-  border: 1px solid #ffffff;
+  background: var(--brand-teal);
+  color: #ffffff;
+  border: 1px solid var(--brand-teal);
   font-weight: 600;
   padding: 10px 22px;
   border-radius: 12px;
   transition: all 0.2s ease;
 }
 
-.btn-white:hover {
-  background: #e5e5e5;
-  color: #000000;
-  border-color: #e5e5e5;
+.btn-brand:hover,
+.btn-white:hover,
+.btn-brand:focus,
+.btn-white:focus {
+  background: var(--brand-teal-hover);
+  color: #ffffff;
+  border-color: var(--brand-teal-hover);
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(10, 173, 138, 0.24);
 }
 
+.btn-outline-brand,
 .btn-outline-white {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #3f3f46;
+  background: #ffffff;
+  color: var(--brand-navy);
+  border: 1.5px solid #c5d4e0;
   font-weight: 600;
   padding: 10px 22px;
   border-radius: 12px;
   transition: all 0.2s ease;
 }
 
+.btn-outline-brand:hover,
 .btn-outline-white:hover {
-  background: #1f1f23;
-  color: #ffffff;
-  border-color: #ffffff;
+  background: var(--brand-teal-soft);
+  color: var(--brand-navy);
+  border-color: var(--brand-teal);
 }
 
 .btn-danger-glass {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
   border: 1px solid rgba(239, 68, 68, 0.3);
   font-weight: 600;
   border-radius: 12px;
@@ -129,27 +218,27 @@ body {
 }
 
 .btn-danger-glass:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: #dc2626;
   color: #ffffff;
-  border-color: #ef4444;
+  border-color: #dc2626;
 }
 
 /* Inputs */
 .form-control-custom {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  color: var(--text-white);
+  color: var(--brand-navy);
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 1rem;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control-custom:focus {
-  background: var(--bg-input);
-  border-color: #ffffff;
-  color: var(--text-white);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  border-color: var(--brand-teal);
+  color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(10, 173, 138, 0.18);
   outline: none;
 }
 
@@ -157,50 +246,52 @@ body {
   color: var(--text-muted);
 }
 
-/* Online Pulse Indicator */
+/* Online Pulse Indicator (Brand Teal) */
 .pulse-indicator {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  background-color: var(--brand-teal);
+  box-shadow: 0 0 0 0 rgba(10, 173, 138, 0.7);
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    box-shadow: 0 0 0 0 rgba(10, 173, 138, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 6px rgba(10, 173, 138, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(10, 173, 138, 0);
   }
 }
 
 /* ==========================================================
-   WHATSAPP-STYLE CHAT LAYOUT
+   CHAT LAYOUT (NAVY & MINT TEAL)
    ========================================================== */
 .chat-layout {
   display: flex;
   flex-direction: column;
   height: 100vh;
   max-width: 900px;
+  width: 100%;
   margin: 0 auto;
-  background-color: var(--bg-black);
+  background-color: #eff5f7;
   border-left: 1px solid var(--border-subtle);
   border-right: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 40px rgba(16, 38, 63, 0.08);
 }
 
-/* Chat Header (WhatsApp Style) */
+/* Chat Header */
 .wa-chat-header {
-  background: #0d0d0f;
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--brand-navy);
+  border-bottom: 2px solid var(--brand-teal);
   padding: 10px 16px;
   display: flex;
   align-items: center;
@@ -220,8 +311,8 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #27272a;
-  border: 1px solid #3f3f46;
+  background: var(--brand-teal);
+  border: 2px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -246,10 +337,18 @@ body {
 
 .wa-peer-status {
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: #c6e9e4;
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.header-room-badge {
+  background: var(--brand-navy-light);
+  border: 1px solid rgba(10, 173, 138, 0.45);
+  color: #c6e9e4;
+  font-size: 0.68rem;
+  font-weight: 600;
 }
 
 .wa-header-actions {
@@ -269,11 +368,43 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .wa-icon-btn:hover {
-  background: #242428;
+  background: var(--brand-navy-light);
+  color: #2ee5bc;
+}
+
+/* Header Dropdown Menu */
+.brand-dropdown-menu {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  min-width: 255px;
+  padding: 6px;
+  box-shadow: 0 14px 36px rgba(16, 38, 63, 0.16);
+}
+
+.brand-dropdown-menu .dropdown-item {
+  border-radius: 10px;
+  color: var(--brand-navy);
+  font-weight: 500;
+}
+
+.brand-dropdown-menu .dropdown-item:hover {
+  background: var(--bg-input);
+  color: var(--brand-navy);
+}
+
+.brand-dropdown-menu .dropdown-item.active,
+.brand-dropdown-menu .dropdown-item:active {
+  background: var(--brand-teal-soft);
+  color: var(--brand-navy);
+}
+
+.brand-dropdown-menu .dropdown-item.active i {
+  color: var(--brand-teal) !important;
 }
 
 /* Chat Messages Scroll Container */
@@ -285,28 +416,28 @@ body {
   flex-direction: column;
   gap: 8px;
   scroll-behavior: smooth;
-  background-color: #050505;
-  background-image: 
-    radial-gradient(#141414 1px, transparent 1px);
+  background-color: #eff5f7;
+  background-image:
+    radial-gradient(#d5e2e8 1px, transparent 1px);
   background-size: 20px 20px;
   position: relative;
 }
 
 /* ==========================================================
-   WHATSAPP-STYLE MESSAGE BUBBLES
+   MESSAGE BUBBLES
    ========================================================== */
 .chat-date-pill {
   align-self: center;
-  background: #202024;
-  color: #a1a1aa;
+  background: #ffffff;
+  color: var(--text-secondary);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 4px 14px;
   border-radius: 12px;
   margin: 6px auto 10px auto;
   user-select: none;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 6px rgba(16, 38, 63, 0.06);
 }
 
 .message-row {
@@ -329,8 +460,8 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #27272a;
-  border: 1px solid #3f3f46;
+  background: var(--brand-teal);
+  border: 1px solid var(--brand-teal-hover);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -351,7 +482,7 @@ body {
 .sender-label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   margin-bottom: 2px;
   margin-left: 2px;
   user-select: none;
@@ -366,10 +497,10 @@ body {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 2px 8px rgba(16, 38, 63, 0.08);
 }
 
-/* Received message bubble (Dark Charcoal) */
+/* Received message bubble (Crisp White with Navy Text) */
 .message-row.received .message-bubble {
   background-color: var(--bubble-received-bg);
   color: var(--bubble-received-text);
@@ -377,7 +508,7 @@ body {
   border-radius: 16px 16px 16px 4px;
 }
 
-/* Sent message bubble (Pure White in B&W) */
+/* Sent message bubble (Deep Brand Navy) */
 .message-row.sent .message-bubble {
   max-width: 78%;
   background-color: var(--bubble-sent-bg);
@@ -391,7 +522,7 @@ body {
   white-space: pre-wrap;
 }
 
-/* Inline WhatsApp metadata (Timestamp + Double Checks) */
+/* Inline metadata (Timestamp + Double Checks) */
 .message-meta-inline {
   align-self: flex-end;
   display: inline-flex;
@@ -414,11 +545,11 @@ body {
 .msg-check-icon {
   font-size: 0.95rem;
   line-height: 1;
-  color: #000000; /* Double checkmark in B&W sent bubble */
+  color: var(--bubble-sent-checks);
 }
 
 /* ==========================================================
-   WHATSAPP-STYLE IN-CHAT MEDIA & FILE BUBBLES
+   IN-CHAT MEDIA & FILE BUBBLES
    ========================================================== */
 .message-bubble.media-bubble {
   padding: 4px;
@@ -430,7 +561,7 @@ body {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: #000000;
+  background: var(--brand-navy-dark);
   cursor: pointer;
 }
 
@@ -457,20 +588,20 @@ body {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
-  color: #000000;
+  background: rgba(10, 173, 138, 0.92);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.75rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 16px rgba(16, 38, 63, 0.4);
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;
   z-index: 5;
 }
 
 .chat-video-play-overlay:hover {
-  background: #ffffff;
+  background: var(--brand-teal);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -479,14 +610,14 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.9);
-  color: #000000;
+  background: rgba(16, 38, 63, 0.9);
+  color: #ffffff;
   font-weight: 800;
   font-size: 0.88rem;
   padding: 4px 14px;
   border-radius: 8px;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(16, 38, 63, 0.35);
   user-select: none;
   pointer-events: none;
   z-index: 5;
@@ -496,7 +627,7 @@ body {
   position: absolute;
   bottom: 8px;
   right: 10px;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(16, 38, 63, 0.72);
   backdrop-filter: blur(4px);
   padding: 2px 7px;
   border-radius: 12px;
@@ -509,10 +640,10 @@ body {
 }
 
 .media-meta-overlay .msg-check-icon {
-  color: #ffffff !important;
+  color: var(--bubble-sent-checks) !important;
 }
 
-/* WhatsApp Audio Card in Chat */
+/* Audio Card in Chat */
 .chat-audio-card {
   display: flex;
   align-items: center;
@@ -534,13 +665,13 @@ body {
 }
 
 .message-row.sent .chat-audio-icon {
-  background: #000000;
+  background: var(--brand-teal);
   color: #ffffff;
 }
 
 .message-row.received .chat-audio-icon {
-  background: #2a2a2e;
-  color: #ffffff;
+  background: var(--brand-teal-soft);
+  color: var(--brand-navy);
 }
 
 .chat-audio-details {
@@ -562,7 +693,7 @@ body {
   margin-top: 4px;
 }
 
-/* WhatsApp Document/File Pill in Chat */
+/* Document/File Pill in Chat */
 .chat-doc-card {
   display: flex;
   align-items: center;
@@ -588,13 +719,13 @@ body {
 }
 
 .message-row.sent .chat-doc-icon {
-  background: #000000;
+  background: var(--brand-teal);
   color: #ffffff;
 }
 
 .message-row.received .chat-doc-icon {
-  background: #2a2a2e;
-  color: #ffffff;
+  background: var(--brand-teal-soft);
+  color: var(--brand-navy);
 }
 
 .chat-doc-details {
@@ -612,7 +743,7 @@ body {
 
 .chat-doc-size {
   font-size: 0.72rem;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 /* Inline In-Chat Transfer Progress */
@@ -623,15 +754,19 @@ body {
 
 .chat-progress-track {
   height: 4px;
-  background: rgba(128, 128, 128, 0.3);
+  background: rgba(16, 38, 63, 0.16);
   border-radius: 2px;
   overflow: hidden;
   margin: 4px 0;
 }
 
+.message-row.sent .chat-progress-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
 .chat-progress-fill {
   height: 100%;
-  background: currentColor;
+  background: var(--brand-teal);
   transition: width 0.15s ease;
 }
 
@@ -645,26 +780,30 @@ body {
 .btn-bubble-action {
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 3px 12px;
+  padding: 4px 12px;
   border-radius: 12px;
   border: none;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease, background 0.15s ease;
 }
 
 .btn-bubble-accept {
-  background: #ffffff;
-  color: #000000;
+  background: var(--brand-teal);
+  color: #ffffff;
+}
+
+.btn-bubble-accept:hover {
+  background: var(--brand-teal-hover);
 }
 
 .btn-bubble-reject {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 /* ==========================================================
-   WHATSAPP ATTACHMENT POPUP MENU
+   ATTACHMENT POPUP MENU
    ========================================================== */
 .wa-attach-menu {
   position: absolute;
@@ -672,7 +811,7 @@ body {
   left: 14px;
   background: #ffffff;
   border-radius: 18px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7), 0 2px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 16px 44px rgba(16, 38, 63, 0.2), 0 2px 10px rgba(16, 38, 63, 0.08);
   padding: 8px 6px;
   display: flex;
   flex-direction: column;
@@ -680,7 +819,7 @@ body {
   z-index: 500;
   min-width: 215px;
   animation: waMenuPopup 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-subtle);
 }
 
 @keyframes waMenuPopup {
@@ -700,43 +839,46 @@ body {
   gap: 14px;
   padding: 10px 14px;
   border-radius: 12px;
-  color: #18181b;
+  color: var(--brand-navy);
   cursor: pointer;
   background: transparent;
   border: none;
   width: 100%;
   text-align: left;
-  font-size: 0.98rem;
-  font-weight: 500;
+  font-size: 0.96rem;
+  font-weight: 600;
   transition: background 0.12s ease;
 }
 
 .wa-attach-item:hover {
-  background: #f4f4f5;
+  background: var(--brand-teal-soft);
 }
 
 .wa-attach-item:active {
-  background: #e4e4e7;
+  background: #d3f1e9;
 }
 
 .wa-attach-icon-circle {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg-input);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  color: #18181b;
+  font-size: 1.2rem;
+  color: var(--brand-teal);
   flex-shrink: 0;
 }
 
 /* System Event Pill */
 .message-system {
   align-self: center;
-  background: #141416;
-  border: 1px solid #27272a;
-  color: var(--text-secondary);
+  background: var(--brand-teal-soft);
+  border: 1px solid var(--brand-teal-border);
+  color: var(--brand-navy);
   font-size: 0.78rem;
+  font-weight: 500;
   padding: 5px 14px;
   border-radius: 16px;
   margin: 8px 0;
@@ -744,7 +886,7 @@ body {
   max-width: 85%;
 }
 
-/* Floating Scroll to Bottom Button (WhatsApp style) */
+/* Floating Scroll to Bottom Button */
 .scroll-bottom-btn {
   position: absolute;
   bottom: 84px;
@@ -752,10 +894,10 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #1f1f23;
-  color: #ffffff;
-  border: 1px solid #3f3f46;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  background: #ffffff;
+  color: var(--brand-navy);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 16px rgba(16, 38, 63, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -766,15 +908,17 @@ body {
 }
 
 .scroll-bottom-btn:hover {
-  background: #2d2d34;
+  background: var(--brand-teal);
+  color: #ffffff;
+  border-color: var(--brand-teal);
   transform: translateY(-2px);
 }
 
 /* ==========================================================
-   WHATSAPP-STYLE INPUT FOOTER
+   INPUT FOOTER
    ========================================================== */
 .wa-chat-footer {
-  background: #0d0d0f;
+  background: #ffffff;
   border-top: 1px solid var(--border-subtle);
   padding: 10px 16px;
   display: flex;
@@ -795,43 +939,45 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #1c1c1f;
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  color: #ffffff;
+  color: var(--brand-navy);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
   flex-shrink: 0;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .wa-plus-btn:hover {
-  background: #2a2a2f;
-  border-color: #ffffff;
+  background: var(--brand-teal-soft);
+  border-color: var(--brand-teal);
+  color: var(--brand-teal);
 }
 
 /* Pill Input Capsule */
 .wa-input-capsule {
   flex: 1;
-  background: #17171a;
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: 24px;
   padding: 8px 16px;
   display: flex;
   align-items: center;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .wa-input-capsule:focus-within {
-  border-color: #52525b;
+  background: #ffffff;
+  border-color: var(--brand-teal);
 }
 
 .wa-textarea {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--brand-navy);
   font-size: 0.95rem;
   resize: none;
   max-height: 120px;
@@ -851,9 +997,9 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--brand-teal);
   border: none;
-  color: #000000;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,38 +1010,39 @@ body {
 }
 
 .wa-send-btn:hover {
-  background: #e5e5e5;
+  background: var(--brand-teal-hover);
   transform: scale(1.05);
 }
 
 /* ==========================================================
-   FILE TRANSFER PANEL (Monochrome)
+   FILE TRANSFER PANEL
    ========================================================== */
 .file-panel {
-  background: #121214;
+  background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   padding: 18px;
   margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(16, 38, 63, 0.08);
 }
 
 .dropzone {
-  border: 2px dashed #3f3f46;
+  border: 2px dashed #a8c0cf;
   border-radius: 14px;
   padding: 24px;
   text-align: center;
   cursor: pointer;
-  background: #09090b;
+  background: var(--bg-input);
   transition: all 0.2s ease;
 }
 
 .dropzone:hover, .dropzone.drag-active {
-  background: #18181b;
-  border-color: #ffffff;
+  background: var(--brand-teal-soft);
+  border-color: var(--brand-teal);
 }
 
 .file-item-card {
-  background: #18181b;
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 12px 14px;
@@ -904,23 +1051,23 @@ body {
 
 .progress-custom {
   height: 6px;
-  background-color: #27272a;
+  background-color: #dce6ec;
   border-radius: 3px;
   overflow: hidden;
 }
 
 .progress-bar-white {
-  background: #ffffff;
+  background: var(--brand-teal);
   transition: width 0.15s ease;
 }
 
 /* ==========================================================
-   VIDEO CALL OVERLAY (Monochrome)
+   VIDEO CALL OVERLAY (Deep Navy Stage)
    ========================================================== */
 .video-overlay {
   position: fixed;
   inset: 0;
-  background: #000000;
+  background: var(--brand-navy-dark);
   z-index: 1050;
   display: flex;
   flex-direction: column;
@@ -935,8 +1082,8 @@ body {
   justify-content: center;
   overflow: hidden;
   border-radius: 18px;
-  background: #0a0a0a;
-  border: 1px solid var(--border-subtle);
+  background: #071320;
+  border: 1px solid var(--brand-navy-light);
 }
 
 .remote-video {
@@ -954,10 +1101,10 @@ body {
   height: 130px;
   object-fit: cover;
   border-radius: 12px;
-  border: 2px solid #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--brand-teal);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   z-index: 10;
-  background: #141414;
+  background: var(--brand-navy);
   transform: scaleX(-1);
 }
 
@@ -982,11 +1129,11 @@ body {
 }
 
 .btn-round.active {
-  background: #27272a;
+  background: var(--brand-navy-light);
 }
 
 .btn-round.active:hover {
-  background: #3f3f46;
+  background: var(--brand-teal);
 }
 
 .btn-round.muted {
@@ -1006,11 +1153,37 @@ body {
 
 /* Modals */
 .modal-content-glass {
-  background: #121214;
-  border: 1px solid #2a2a2e;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: 20px;
   color: var(--text-primary);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 54px rgba(16, 38, 63, 0.22);
+}
+
+/* Waiting box inside Create Room Modal */
+.waiting-status-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Incoming file summary box */
+.incoming-file-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Room destroyed overlay */
+.room-destroyed-overlay {
+  background: rgba(16, 38, 63, 0.96);
+  z-index: 2000;
+  top: 0;
+  left: 0;
+}
+
+.room-destroyed-card {
+  max-width: 480px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
 }
 
 /* Badges */
@@ -1018,20 +1191,25 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #18181b;
-  border: 1px solid #3f3f46;
-  color: #ffffff;
+  background: var(--brand-teal-soft);
+  border: 1px solid var(--brand-teal-border);
+  color: var(--brand-navy);
+  font-weight: 600;
   font-size: 0.80rem;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 20px;
 }
 
+.privacy-badge i {
+  color: var(--brand-teal);
+}
+
 .badge-p2p {
-  background: #18181b;
-  border: 1px solid #3f3f46;
-  color: #ffffff;
+  background: var(--brand-teal-soft);
+  border: 1px solid var(--brand-teal-border);
+  color: var(--brand-navy);
   font-size: 0.70rem;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 6px;
   font-weight: 600;
   display: inline-flex;
@@ -1039,12 +1217,16 @@ body {
   gap: 4px;
 }
 
+.badge-p2p i {
+  color: var(--brand-teal);
+}
+
 .badge-ws {
-  background: #18181b;
-  border: 1px solid #3f3f46;
-  color: #a1a1aa;
+  background: #edf2f7;
+  border: 1px solid #cfdbe6;
+  color: var(--brand-navy);
   font-size: 0.70rem;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 6px;
   font-weight: 600;
   display: inline-flex;
